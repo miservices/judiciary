@@ -48,7 +48,7 @@ details p{padding:0 4px 16px;color:#33405a}
 @media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.ph h1{font-size:32px}}
 @media(max-width:600px){.pw{padding:0 18px}.card{padding:20px 18px}}
 
-.sbar{display:grid;grid-template-columns:1fr 200px auto;gap:12px;align-items:end;margin:16px 0 8px}
+.sbar{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:16px 0 8px}
 .fd label{display:block;font-size:13.5px;font-weight:700;margin-bottom:5px;color:#33405a}
 .fd input,.fd select,.fd textarea{width:100%;padding:12px;font:inherit;border:1px solid #8896ab;border-radius:6px;background:#fff;color:var(--ink)}
 .fd textarea{min-height:110px;resize:vertical}
@@ -74,8 +74,8 @@ details p{padding:0 4px 16px;color:#33405a}
 <header class="ph"><div class="pw">
   <div class="crumbs"><a href="/courts/">Michigan Courts</a> &rsaquo; <a href="/courts/genesee-co-district/about/">District Courts</a> &rsaquo; Alternative Dispute Resolution</div>
   <h1>District Court ADR Program</h1>
-  <p>Find a registered mediator or arbitrator for your case, or apply to join the District Court's registry. New to ADR? <a href="/courts/adr/" style="color:#fff">Read how ADR works</a> first.</p>
-  <div class="acts"><a class="btn" href="#registry">Search the registry</a><a class="btn ghost" href="#apply">Register as a neutral</a></div>
+  <p>Find a registered mediator or arbitrator for your case. New to ADR? <a href="/courts/adr/" style="color:#fff">Read how ADR works</a> first.</p>
+  <div class="acts"><a class="btn" href="#registry">Search the registry</a></div>
 </div></header>
 
 <main><div class="pw">
@@ -83,29 +83,21 @@ details p{padding:0 4px 16px;color:#33405a}
 <section class="card" id="registry">
   <span class="rule">MCR 2.104(C)(3)</span>
   <h2>Registry of mediators and arbitrators</h2>
-  <p class="lead">Only neutrals on this registry can be chosen by the parties without court approval or be appointed by the court.</p>
+  <p class="lead">Only neutrals on this registry can be chosen by the parties without court approval or be appointed by the court. Use a neutral's PIN when you file a notice of designation.</p>
   <form class="sbar fd" id="rsearch" role="search" autocomplete="off">
-    <div><label for="rq">Search by name or area of practice</label><input id="rq" type="search" placeholder="Example: Rivera, family, landlord-tenant"></div>
-    <div><label for="rt">Services</label><select id="rt"><option value="">All neutrals</option><option value="mediator">Mediators</option><option value="arbitrator">Arbitrators</option></select></div>
+    <div><label for="rq">Search by name or PIN</label><input id="rq" type="search" placeholder="Example: Rivera or 1042"></div>
     <button class="btn dark" type="submit">Search</button>
   </form>
   <div class="count" id="rcount" aria-live="polite">Loading registry…</div>
   <div class="scroll"><table id="rtable" hidden>
-    <thead><tr><th>Name</th><th>Services</th><th>Areas of practice</th><th>Registered</th></tr></thead>
+    <thead><tr><th>Name</th><th>PIN</th><th>Discord server</th><th>Website</th></tr></thead>
     <tbody id="rbody"></tbody></table></div>
   <div class="alert err" id="rerr" hidden role="alert"></div>
 </section>
 
 <section class="card" id="apply">
-  <span class="rule">MCR 2.104(F)</span>
-  <h2>Register as a mediator or arbitrator</h2>
-  <p class="lead">File an ADR neutral application with this court. If it is accepted, you are added to the registry for the services you apply for.</p>
-  <div class="facts">
-    <div><b>Mediators</b>No professional or licensing prerequisite</div>
-    <div><b>Arbitrators</b>Active Michigan law license required; a provisional license counts</div>
-    <div><b>Where</b>This court only. Registration with another court is separate</div>
-  </div>
-  <p style="margin-top:22px"><a class="btn" href="/courts/genesee-co-district/adr/apply/">Start an application</a></p>
+  <h2>Applications are closed</h2>
+  <p class="lead" style="margin-bottom:0">The District Court is not accepting applications to join the ADR registry right now.</p>
 </section>
 
 <section class="card">
@@ -134,7 +126,7 @@ await setPersistence(auth, browserLocalPersistence);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const fmt = v => { const d = v && v.toDate ? v.toDate() : v ? new Date(v) : null; return d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—'; };
-const kinds = n => [].concat(n.services || n.type || []).map(s => String(s).toLowerCase());
+const link = v => { const t = String(v || '').trim(); if (!t) return '—'; const u = /^https?:\/\//i.test(t) ? t : /^(discord\.gg|discord\.com|www\.|[\w-]+\.[a-z]{2,})/i.test(t) ? 'https://' + t : ''; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t.replace(/^https?:\/\//i, '').replace(/\/$/, ''))}</a>` : esc(t); };
 
 /* ── Registry ── */
 let NEUTRALS = [];
@@ -153,17 +145,14 @@ async function loadRegistry() {
   }
 }
 function renderRegistry() {
-  const q = $('rq').value.trim().toLowerCase(), t = $('rt').value;
-  const list = NEUTRALS.filter(n => (!t || kinds(n).includes(t)) &&
-    (!q || [n.name, n.areas, n.practiceAreas, n.bio].flat().join(' ').toLowerCase().includes(q)));
-  $('rcount').textContent = NEUTRALS.length ? list.length + (list.length === 1 ? ' neutral found' : ' neutrals found') + (q || t ? '' : ' on the registry') : 'No neutrals are registered with this court yet.';
+  const q = $('rq').value.trim().toLowerCase();
+  const list = NEUTRALS.filter(n => !q || [n.name, n.pin].join(' ').toLowerCase().includes(q));
+  $('rcount').textContent = NEUTRALS.length ? list.length + (list.length === 1 ? ' neutral found' : ' neutrals found') + (q ? '' : ' on the registry') : 'No neutrals are registered with this court yet.';
   $('rtable').hidden = !list.length;
-  $('rbody').innerHTML = list.map(n => `<tr><td><span class="nm">${esc(n.name)}</span></td>
-    <td>${kinds(n).map(k => k === 'mediator' ? '<span class="badge med">Mediator</span>' : k === 'arbitrator' ? '<span class="badge arb">Arbitrator</span>' : '').join('')}</td>
-    <td>${esc([].concat(n.areas || n.practiceAreas || []).join(', ')) || '—'}</td><td>${fmt(n.registeredAt)}</td></tr>`).join('');
+  $('rbody').innerHTML = list.map(n => `<tr><td><span class="nm">${esc(n.name)}</span></td><td>${esc(n.pin) || '—'}</td><td>${link(n.discord)}</td><td>${link(n.website)}</td></tr>`).join('');
 }
 $('rsearch').addEventListener('submit', e => { e.preventDefault(); renderRegistry(); });
-$('rq').addEventListener('input', renderRegistry); $('rt').addEventListener('change', renderRegistry);
+$('rq').addEventListener('input', renderRegistry);
 loadRegistry();
 
 </script>

@@ -126,6 +126,7 @@
         L('About the District Court', 'genesee-co-district/about/',            'Trial court for Flint and Genesee County'),
         L('Court Directory',          'genesee-co-district/directory/',        'Judges, departments, and contacts'),
         L('Local Administration',     'genesee-co-district/administration/',   'Local rules and administrative orders'),
+        L('Alternative Dispute Resolution', 'genesee-co-district/adr/',        'Find or register as a mediator or arbitrator'),
         L('Online Portal',            'online-services/portal/',                              'File, pay, and manage your cases'),
       ]},
     ]},
@@ -149,6 +150,7 @@
       { links: [
         L('Rules',          'rules/',           'Court rules and rules of evidence'),
         L('Proposed Rules', 'rules/proposals/', 'Proposed amendments to court rules'),
+        L('Alternative Dispute Resolution', 'adr/', 'How mediation, arbitration, and settlement conferences work'),
       ]},
     ]},
     { id: 'forms', label: 'Forms & Filing', href: BASE + 'forms-and-filing/', groups: [

@@ -13,6 +13,8 @@ export const FORMS = [
     summary: 'The process server certifies that a summons could not be served (MCR 2.301(H)); the clerk records its return and the judge or magistrate rules on it, including any order for service by publication.' },
   { id: 'mc02', number: 'MC 02', title: 'Appearance', group: 'General',
     summary: 'An attorney enters an appearance as counsel of record for one or more parties.' },
+  { id: 'mc53', number: 'MC 53', title: 'Notice of Legal Name Change', group: 'General',
+    summary: 'Notice from the Department of State that a person has legally changed their name, asking the court to update its records. Filed automatically on every case the person is on.' },
   { id: 'mc328a', number: 'MC 328A', title: 'Scheduling Order (Civil)', group: 'General',
     summary: 'The court’s scheduling order in a civil action: pleadings and parties, discovery, witnesses and experts, exhibits and motion deadlines, settlement and trial. Completed by the judge or magistrate.' },
   { id: 'mc09', number: 'MC 09', title: 'Dismissal', group: 'General',

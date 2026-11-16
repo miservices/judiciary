@@ -1,5 +1,5 @@
 /* MC 53: Notice of Legal Name Change. Layout measured from the court's PDF. The Department of State files one on every case a person is on when their name change is approved. */
-import { plaintiffs, defendants, caption } from './caseinfo.js?v=3';
+import { plainPlaintiffs as plaintiffs, plainDefendants as defendants, caption } from './caseinfo.js?v=3';
 
 const css = ({ U, P, B }) => `
 .page{width:816px;height:1056px;position:relative;overflow:hidden;background:#fff;margin:0 auto 16px;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:${P(35)} ${P(49)} 0;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:${P(9.7)};line-height:${P(13)}}

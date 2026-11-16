@@ -8,12 +8,16 @@ export function plist(c) {
   return out.filter(x => x.name);
 }
 export const counselOf = p => { const a = [...(p.attorneys || [])]; if (p.attorney?.name && !a.some(x => x.name === p.attorney.name)) a.unshift(p.attorney); return a.filter(x => x && x.name); };
-export const defendants = c => plist(c).filter(p => sideOf(p.role) === 1).map(p => p.name);
-export const plaintiffs = c => plist(c).filter(p => sideOf(p.role) === 0).map(p => p.name);
+/* A party as it is printed in a caption: JOHN DOE, a/k/a JOHNNY DOE. `plain*` is the bare name, for matching and short titles. */
+export const withAka = p => { const a = (Array.isArray(p.aliases) ? p.aliases : []).map(x => String(x || '').trim()).filter(Boolean); return a.length ? `${p.name}, a/k/a ${a.join(', a/k/a ')}` : p.name; };
+export const defendants = c => plist(c).filter(p => sideOf(p.role) === 1).map(withAka);
+export const plaintiffs = c => plist(c).filter(p => sideOf(p.role) === 0).map(withAka);
+export const plainDefendants = c => plist(c).filter(p => sideOf(p.role) === 1).map(p => p.name);
+export const plainPlaintiffs = c => plist(c).filter(p => sideOf(p.role) === 0).map(p => p.name);
 export const judgeName = c => c.judge || (Array.isArray(c.judges) ? c.judges.join(', ') : '') || '';
 export function caption(c) {
   if (c.caseTitleOverride) return c.caseTitleOverride;
-  const a = plaintiffs(c)[0], b = defendants(c)[0], t = String(c.caseType || '').toLowerCase();
+  const a = plainPlaintiffs(c)[0], b = plainDefendants(c)[0], t = String(c.caseType || '').toLowerCase();
   if (t === 'criminal' || t === 'traffic') return `${a || 'People of the State of Michigan'} v. ${b || 'Unknown'}`;
   return a && b ? `${a} v. ${b}` : a || b || '';
 }

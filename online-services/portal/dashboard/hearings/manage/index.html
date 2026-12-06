@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manage Hearings | Online Portal</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/courts/online-services/portal/dashboard/assets/css/dashboard.css?v=5">
+<link rel="stylesheet" href="/online-services/portal/dashboard/assets/css/dashboard.css?v=5">
 <style>
 .m{color:var(--muted);font-weight:400}
 .tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.tools .in{flex:1;min-width:200px;width:auto}.tools select.in{flex:0 0 auto;min-width:0}
@@ -71,11 +71,11 @@ dialog>footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padd
 <div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
 
 <script type="module">
-import { boot, db, $, esc, has, STAFF, scopeOf, colFor, logAction, DISTRICT_COURT, SUPREME_COURT } from '/courts/online-services/portal/dashboard/assets/js/portal-shell.js?v=7';
+import { boot, db, $, esc, has, STAFF, scopeOf, colFor, logAction, DISTRICT_COURT, SUPREME_COURT } from '/online-services/portal/dashboard/assets/js/portal-shell.js?v=7';
 import { collection, getDocs, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const { account, role } = await boot({ id: 'mhearings', title: 'Manage Hearings', subtitle: 'Schedule, reschedule, and record the outcome of hearings.' });
-const root = $('page-body'), BASE = 'https://migovt.org/courts/online-services/portal/dashboard/';
+const root = $('page-body'), BASE = 'https://judiciary.migovt.org/online-services/portal/dashboard/';
 if (!has(STAFF, role)) { root.innerHTML = '<section class="card"><div class="empty"><strong>Court staff only</strong><p>Manage Hearings is limited to clerks, judicial officers, and court staff.</p></div></section>'; }
 else await main();
 

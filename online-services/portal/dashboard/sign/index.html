@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Sign a Document | Michigan Courts</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/courts/online-services/portal/dashboard/assets/css/dashboard.css?v=5">
+<link rel="stylesheet" href="/online-services/portal/dashboard/assets/css/dashboard.css?v=5">
 <style>
 body{margin:0;background:#e3e9f2;font-family:'Public Sans',system-ui,sans-serif;color:#18223a}
 .sg-top{background:#10264a;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}.sg-top b{font-family:'Source Serif 4',serif;font-size:19px}.sg-top span{opacity:.75;font-size:13px}
@@ -113,9 +113,9 @@ dialog{border:0;padding:0;border-radius:10px;width:min(660px,calc(100vw - 24px))
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-import { byId } from '/courts/online-services/portal/dashboard/assets/forms/registry.js?v=11';
-import { mountForm } from '/courts/online-services/portal/dashboard/assets/forms/engine.js?v=33';
-import { firebaseBackend } from '/courts/online-services/portal/dashboard/assets/forms/backend.js?v=10';
+import { byId } from '/online-services/portal/dashboard/assets/forms/registry.js?v=11';
+import { mountForm } from '/online-services/portal/dashboard/assets/forms/engine.js?v=33';
+import { firebaseBackend } from '/online-services/portal/dashboard/assets/forms/backend.js?v=10';
 const app = initializeApp({ apiKey: "AIzaSyA8sUFIq81cs6uQvqduardpGJ4R2DxO8NQ", authDomain: "micourt-dada6.firebaseapp.com", projectId: "micourt-dada6", storageBucket: "micourt-dada6.firebasestorage.app", messagingSenderId: "1013564619997", appId: "1:1013564619997:web:8f259dab457915758f6f34" });
 const be = firebaseBackend({ db: getFirestore(app), app }), root = document.getElementById('root');
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -128,7 +128,7 @@ const fail = (t, m) => { root.innerHTML = `<div class="sg-card"><h1>${esc(t)}</h
   if (l.status === 'signed' || l.status === 'applied') return root.innerHTML = '<div class="sg-card sg-ok"><div class="tick" aria-hidden="true">✓</div><h1>Already signed</h1><p>Your signature was received. You do not need to do anything else.</p></div>';
   if (l.expiresAt < Date.now()) return fail('This link has expired', 'Signing links last 14 days. Contact the court for a new one.');
   const form = byId(l.formId); if (!form) return fail('This document type is not available', 'Contact the court.');
-  const def = (await import(`/courts/online-services/portal/dashboard/assets/forms/${form.id}.js?v=24`)).default;
+  const def = (await import(`/online-services/portal/dashboard/assets/forms/${form.id}.js?v=24`)).default;
   let name = String(l.name || '').trim();
   root.innerHTML = `<div class="sg-card"><h1>${esc(l.title)}</h1><p>The court has asked <b>${esc(name)}</b> to sign this document. You do not need an account. Read it, then click each signature line you are asked to sign.</p>
     <div class="sg-chips" id="chips"></div><p class="sg-note">This link is private to you. Do not share it. It expires ${esc(new Date(l.expiresAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }))}.</p></div>

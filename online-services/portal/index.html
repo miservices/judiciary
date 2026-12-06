@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Online Portal | Michigan Courts</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
-<script src="https://migovt.org/courts/shell.js" data-active="services"></script>
+<script src="https://judiciary.migovt.org/shell.js" data-active="services"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -131,7 +131,7 @@ main{padding:36px 0 72px}
 <div class="page-header">
   <div class="wrap">
     <div class="breadcrumb">
-      <a href="https://migovt.org/courts/">Home</a><span>/</span>
+      <a href="https://judiciary.migovt.org/">Home</a><span>/</span>
       <span class="here">Online Portal</span>
     </div>
     <h1>Online Portal</h1>
@@ -161,13 +161,13 @@ main{padding:36px 0 72px}
         </div>
         <div class="callout">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.5h.01"/></svg>
-          <p><strong>You don't need an account to look up a case.</strong> Public case records are available through the <a href="https://migovt.org/courts/case-search/">case search</a> and the <a href="https://migovt.org/courts/supreme-court/case-search/">Supreme Court case search</a>.</p>
+          <p><strong>You don't need an account to look up a case.</strong> Public case records are available through the <a href="https://judiciary.migovt.org/case-search/">case search</a> and the <a href="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court case search</a>.</p>
         </div>
       </div>
 
       <div class="panel">
         <h2>Before you file</h2>
-        <p>Check the <a href="https://migovt.org/courts/forms-and-filing/information/">filing information</a> for file formats, page limits, and fees, and find the form you need in the <a href="https://migovt.org/courts/forms-and-filing/forms/">court forms</a> list. If you don't have a lawyer, start with <a href="https://migovt.org/courts/self-help/">Self Help</a>.</p>
+        <p>Check the <a href="https://judiciary.migovt.org/forms-and-filing/information/">filing information</a> for file formats, page limits, and fees, and find the form you need in the <a href="https://judiciary.migovt.org/forms-and-filing/forms/">court forms</a> list. If you don't have a lawyer, start with <a href="https://judiciary.migovt.org/self-help/">Self Help</a>.</p>
       </div>
     </div>
 
@@ -188,7 +188,7 @@ main{padding:36px 0 72px}
         <button class="btn btn-primary" id="go" type="button">Continue with MiGOVT</button>
         <div class="or">or</div>
         <a class="btn btn-outline" id="mk" href="https://migovt.org/signup/">Create a MiGOVT account</a>
-        <p class="small">You need a MiGOVT account first. It takes a few minutes. Need help? Visit <a href="https://migovt.org/courts/self-help/">Self Help</a>.</p>
+        <p class="small">You need a MiGOVT account first. It takes a few minutes. Need help? Visit <a href="https://judiciary.migovt.org/self-help/">Self Help</a>.</p>
       </div>
 
       <!-- Working: signing in or setting up -->
@@ -252,7 +252,7 @@ main{padding:36px 0 72px}
   const auth = getAuth(app), db = getFirestore(app);
   await setPersistence(auth, browserLocalPersistence).catch(() => {});   // the dashboard shares this session
 
-  const DASHBOARD = '/courts/online-services/portal/dashboard/';
+  const DASHBOARD = '/online-services/portal/dashboard/';
   const THIS_URL  = location.origin + location.pathname;
   const SITE_NAME = 'Michigan Courts Online Portal';
   const q = new URLSearchParams({ redirect_uri: THIS_URL, site_name: SITE_NAME }).toString();

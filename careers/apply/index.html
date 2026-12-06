@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply | Michigan Courts</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
 
-<script src="https://migovt.org/courts/shell.js" data-active="careers"></script>
+<script src="https://judiciary.migovt.org/shell.js" data-active="careers"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -104,8 +104,8 @@ dl.recap dd{font-weight:600;overflow-wrap:anywhere}
 <div class="page-header">
   <div class="wrap">
     <div class="breadcrumb">
-      <a href="https://migovt.org/courts/">Home</a><span>/</span>
-      <a href="https://migovt.org/courts/careers/">Careers</a><span>/</span>
+      <a href="https://judiciary.migovt.org/">Home</a><span>/</span>
+      <a href="https://judiciary.migovt.org/careers/">Careers</a><span>/</span>
       <span class="here">Apply</span>
     </div>
     <h1>Apply for a position</h1>
@@ -201,7 +201,7 @@ dl.recap dd{font-weight:600;overflow-wrap:anywhere}
           </div>
 
           <button class="btn" type="submit" id="submit-btn">Submit application</button>
-          <a class="cancel" href="https://migovt.org/courts/careers/">Cancel</a>
+          <a class="cancel" href="https://judiciary.migovt.org/careers/">Cancel</a>
         </form>
       </div>
 
@@ -214,7 +214,7 @@ dl.recap dd{font-weight:600;overflow-wrap:anywhere}
         <div class="next">
           <h3>What happens next</h3>
           <p>Court staff will review your application. If you're selected, we'll contact you by email to schedule an interview.</p>
-          <a class="btn" href="https://migovt.org/courts/careers/">Back to careers</a>
+          <a class="btn" href="https://judiciary.migovt.org/careers/">Back to careers</a>
         </div>
       </div>
     </div>
@@ -259,7 +259,7 @@ dl.recap dd{font-weight:600;overflow-wrap:anywhere}
     const box = document.getElementById('chosen');
     const o = sel.options[sel.selectedIndex];
     if (sel.value && o) {
-      box.innerHTML = `<strong>You're applying for:</strong> ${esc(o.textContent)}. <a href="https://migovt.org/courts/careers/#${encodeURIComponent(sel.value)}">View the posting</a>. You can change the position below.`;
+      box.innerHTML = `<strong>You're applying for:</strong> ${esc(o.textContent)}. <a href="https://judiciary.migovt.org/careers/#${encodeURIComponent(sel.value)}">View the posting</a>. You can change the position below.`;
       box.classList.add('show');
     } else { box.classList.remove('show'); }
   }
@@ -269,7 +269,7 @@ dl.recap dd{font-weight:600;overflow-wrap:anywhere}
   if (wanted === 'dc-judge' || wanted === 'dc-magistrate') {
     document.getElementById('judge-callout').classList.add('show');
     document.getElementById('judge-links').innerHTML =
-      ' <a href="https://migovt.org/courts/careers/apply/judge/">Start the judge application</a> or <a href="https://migovt.org/courts/careers/apply/magistrate/">start the magistrate application</a>.';
+      ' <a href="https://judiciary.migovt.org/careers/apply/judge/">Start the judge application</a> or <a href="https://judiciary.migovt.org/careers/apply/magistrate/">start the magistrate application</a>.';
   }
 
   const cover = document.getElementById('cover');

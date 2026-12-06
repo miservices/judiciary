@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Search | Michigan Courts</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
-<script src="https://migovt.org/courts/shell.js" data-active="services"></script>
+<script src="https://judiciary.migovt.org/shell.js" data-active="services"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -256,11 +256,11 @@ table.tbl tfoot td{font-weight:700;border-bottom:0;background:#f4f8fd}
   <div class="page-header">
     <div class="wrap">
       <div class="breadcrumb">
-        <a href="https://migovt.org/courts/">Home</a><span>/</span>
+        <a href="https://judiciary.migovt.org/">Home</a><span>/</span>
         <span class="here">Case search</span>
       </div>
       <h1>Case Search</h1>
-      <p>Search public records for criminal, civil, traffic, and administrative cases in the trial courts. Looking for appeals, opinions, or orders? Use <a href="https://migovt.org/courts/supreme-court/case-search/">Supreme Court case search</a>.</p>
+      <p>Search public records for criminal, civil, traffic, and administrative cases in the trial courts. Looking for appeals, opinions, or orders? Use <a href="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court case search</a>.</p>
     </div>
   </div>
 
@@ -308,7 +308,7 @@ table.tbl tfoot td{font-weight:700;border-bottom:0;background:#f4f8fd}
       <div class="panel notice" style="margin-top:24px">
         <h2>About these records</h2>
         <p>These are public records from the trial courts. Cases sealed by court order are not shown. Some documents in a case may also be sealed.</p>
-        <p>For hearing dates across all cases, see the <a href="https://migovt.org/courts/online-services/docket/">court docket</a>. For appeals, opinions, and orders, use <a href="https://migovt.org/courts/supreme-court/case-search/">Supreme Court case search</a>.</p>
+        <p>For hearing dates across all cases, see the <a href="https://judiciary.migovt.org/online-services/docket/">court docket</a>. For appeals, opinions, and orders, use <a href="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court case search</a>.</p>
       </div>
     </div>
   </main>
@@ -335,8 +335,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const SUPREME_SEARCH = 'https://migovt.org/courts/supreme-court/case-search/';
-const CANON = 'https://migovt.org/courts/case-search/';
+const SUPREME_SEARCH = 'https://judiciary.migovt.org/supreme-court/case-search/';
+const CANON = 'https://judiciary.migovt.org/case-search/';
 const PAGE_SIZE = 20;
 const $ = id => document.getElementById(id);
 
@@ -751,7 +751,7 @@ function renderDetail(c){
       </div>
 
       ${next && !closed ? `<div class="nexth"><span><strong>Next hearing:</strong> ${esc(next.h.type || 'Hearing')} on ${esc(fmtDateTime(next.d.toISOString()))}${hasVal(next.h.officer || next.h.court) ? ' before ' + esc(next.h.officer || next.h.court) : ''}</span>
-        <a href="https://migovt.org/courts/online-services/docket/">See the court docket</a></div>` : ''}
+        <a href="https://judiciary.migovt.org/online-services/docket/">See the court docket</a></div>` : ''}
 
       <nav class="jump" aria-label="Case sections"><div class="jump-in">
         ${sections.map((s,i) => `<a href="#sec-${s[0]}" data-target="sec-${s[0]}"${i===0?' class="cur"':''}>${s[1]}</a>`).join('')}
@@ -1150,7 +1150,7 @@ if (isFiling || isOrder || sealed) {
   } else if (link) {
     actions = `<div class="eacts">
       <a class="btn alt sm" href="${esc(link)}" target="_blank" rel="noopener">Open</a>
-      ${/^https:\/\/migovt\.org\/courts\/documents\//.test(link) ? '' : `<a class="btn alt sm" href="${esc(link)}" download target="_blank" rel="noopener">Download</a>`}</div>`;
+      ${/^https:\/\/judiciary\.migovt\.org\/documents\//.test(link) ? '' : `<a class="btn alt sm" href="${esc(link)}" download target="_blank" rel="noopener">Download</a>`}</div>`;
   } else if (isFiling) {
     actions = `<div class="nodoc">Document not available for public access</div>`;
   }

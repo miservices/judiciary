@@ -3,7 +3,7 @@
  * Injects the site-wide banner, header/nav, and footer into every page.
  *
  * USAGE (in each page's <head>):
- *   <script src="/courts/shell.js" data-active="home"></script>
+ *   <script src="/shell.js" data-active="home"></script>
  *
  * data-active: home | directory | services | rules | forms | selfhelp | careers | about
  */
@@ -98,7 +98,8 @@
 `;
 
   /* SITE MAP: edit paths/labels here; header, mobile menu and footer all read from this */
-  const BASE = '/courts/';
+  /* Site is served from the root of judiciary.migovt.org */
+  const BASE = '/';
 
   /* ── SITE MAP: edit paths/labels here; header and footer both read from this ── */
   const L = (label, path, desc) => ({ label, href: BASE + path, desc });
@@ -251,7 +252,7 @@
     const link = document.createElement('link');
     link.rel = 'icon';
     link.type = 'image/png';
-    link.href = '/courts/images/favicon.png';
+    link.href = BASE + 'images/favicon.png';
     document.head.appendChild(link);
   }
 

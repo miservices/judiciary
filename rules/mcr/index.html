@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Michigan Court Rules | Michigan Courts</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
-<script src="https://migovt.org/courts/shell.js" data-active="rules"></script>
+<script src="https://judiciary.migovt.org/shell.js" data-active="rules"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -164,8 +164,8 @@ mark{background:#fff0a8;color:inherit;padding:0 1px;border-radius:2px}
 <div class="page-header">
   <div class="wrap">
     <div class="breadcrumb">
-      <a href="https://migovt.org/courts/">Home</a><span>/</span>
-      <a href="https://migovt.org/courts/rules/">Court Rules</a><span>/</span>
+      <a href="https://judiciary.migovt.org/">Home</a><span>/</span>
+      <a href="https://judiciary.migovt.org/rules/">Court Rules</a><span>/</span>
       <span class="here">Michigan Court Rules</span>
     </div>
     <h1>Michigan Court Rules</h1>
@@ -804,7 +804,7 @@ mark{background:#fff0a8;color:inherit;padding:0 1px;border-radius:2px}
     document.body.classList.add('print-rule');
     var id = (window.location.hash.match(/rule\/([\w-]+)/)||[])[1] || '';
     document.querySelectorAll('.print-meta').forEach(function(el){
-      el.textContent = 'Michigan Courts · Michigan Court Rules · https://migovt.org/courts/rules/mcr/#/rule/' + id + ' · Printed ' + new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+      el.textContent = 'Michigan Courts · Michigan Court Rules · https://judiciary.migovt.org/rules/mcr/#/rule/' + id + ' · Printed ' + new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
     });
   });
   window.addEventListener('afterprint', function(){ document.body.classList.remove('print-rule'); });

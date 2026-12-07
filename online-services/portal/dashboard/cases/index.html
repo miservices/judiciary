@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Cases | Online Portal</title>
-<link rel="icon" type="image/png" href="/courts/images/favicon.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/courts/online-services/portal/dashboard/assets/css/dashboard.css?v=5">
+<link rel="stylesheet" href="/online-services/portal/dashboard/assets/css/dashboard.css?v=5">
 <style>
 .m{color:var(--muted);font-weight:400}
 .tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center}.tools .in{flex:1;min-width:220px;width:auto}.tools select.in{flex:0 0 auto;min-width:0}
@@ -67,13 +67,13 @@ tr[data-open]{cursor:pointer}
 
 <script type="module">
 const caseAlias = id => { const m = /^(\d{2}|\d{4})-(\d+)(?:-([A-Za-z]+))?$/.exec(String(id || '')); if (!m) return ''; const yy = m[1].slice(-2), yyyy = m[1].length === 2 ? '20' + m[1] : m[1], n = m[2], t = m[3] ? '-' + m[3] : ''; return [`${yy}-${n}${t}`, `${yy}-${n}`, `${yyyy}-${n}${t}`, `${yyyy}-${n}`].join(' '); };
-import { boot, db, $, esc, has, SELF, STAFF, colFor, DISTRICT_COURT, SUPREME_COURT } from '/courts/online-services/portal/dashboard/assets/js/portal-shell.js?v=8';
+import { boot, db, $, esc, has, SELF, STAFF, colFor, DISTRICT_COURT, SUPREME_COURT } from '/online-services/portal/dashboard/assets/js/portal-shell.js?v=8';
 import { collection, getDocs, getDoc, doc, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-import { needsSummons, formFor, summonsValues, FORM_NUM } from '/courts/online-services/portal/dashboard/assets/forms/service.js?v=4';
-import { newSummons, issueProcess, linkOf } from '/courts/online-services/portal/dashboard/assets/forms/servicedb.js?v=5';
+import { needsSummons, formFor, summonsValues, FORM_NUM } from '/online-services/portal/dashboard/assets/forms/service.js?v=4';
+import { newSummons, issueProcess, linkOf } from '/online-services/portal/dashboard/assets/forms/servicedb.js?v=5';
 
 const { account, role } = await boot({ id: 'cases', title: 'My cases', subtitle: 'Cases where you are a party or an attorney of record.' });
-const root = $('page-body'), BASE = 'https://migovt.org/courts/online-services/portal/dashboard/';
+const root = $('page-body'), BASE = 'https://judiciary.migovt.org/online-services/portal/dashboard/';
 if (!has(SELF, role)) {
   $('page-subtitle').textContent = '';
   root.innerHTML = `<section class="card"><div class="empty"><strong>This page is for litigants and attorneys</strong><p>Court staff manage cases in Case Management.</p><a class="btn" href="${BASE}cases/manage/">Open Case Management</a></div></section>`;
@@ -173,7 +173,7 @@ function showList() {
   const hearings = active.reduce((n, x) => n + (x.c.hearings || []).filter(h => !hv(h.result) && parse(h.date) >= new Date() && parse(h.date) <= in30).length, 0);
   const due = mine.filter(x => x.lk.asParty.length).reduce((s, x) => s + balanceOf(x.c).bal, 0), att = mine.filter(x => attention(x.c, x.lk)).length;
   const stat = (l, v, al) => `<div class="stat ${al ? 'alert-stat' : ''}"><span>${l}</span><b>${v}</b></div>`;
-  if (!mine.length) { root.innerHTML = `<section class="card">${empty('No cases linked to your account', 'Cases appear here when you are listed as a party or attorney of record. A new case appears after the clerk accepts your filing. You can look up any public case with case search.')}<div class="acts" style="justify-content:center;margin-top:8px"><a class="btn" href="${BASE}file/">File a case</a><a class="btn outline" href="https://migovt.org/courts/case-search/">Search cases</a></div></section>`; return; }
+  if (!mine.length) { root.innerHTML = `<section class="card">${empty('No cases linked to your account', 'Cases appear here when you are listed as a party or attorney of record. A new case appears after the clerk accepts your filing. You can look up any public case with case search.')}<div class="acts" style="justify-content:center;margin-top:8px"><a class="btn" href="${BASE}file/">File a case</a><a class="btn outline" href="https://judiciary.migovt.org/case-search/">Search cases</a></div></section>`; return; }
   root.innerHTML = `<div class="stats">${stat('Active cases', active.length)}${stat('Hearings, next 30 days', hearings)}${stat('Balance due', money(due), due > 0)}${stat('Need your attention', att, att > 0)}</div>
     <div class="tools"><input class="in" id="ls-q" type="search" placeholder="Search by case number, party, or judge" aria-label="Search your cases" value="${esc(LS.q)}">
       <select class="in" id="ls-status" aria-label="Status">${[['active', 'Active cases'], ['closed', 'Closed cases'], ['all', 'All cases']].map(([v, l]) => `<option value="${v}"${v === LS.status ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -196,7 +196,7 @@ function drawResults() {
 async function showCase(id) {
   setHead('Loading…'); root.innerHTML = '<div class="loading-inline"><span class="spin-sm"></span>Loading case…</div>';
   let x = mine.find(m => m.c._id === id || m.c.caseId === id);
-  if (!x) { setHead('', '<a class="btn outline" href="#">All my cases</a>'); root.innerHTML = `<section class="card">${empty('Case not found', 'This case is not linked to your account. You can look up public cases with case search.')}<div class="acts" style="justify-content:center;margin-top:8px"><a class="btn outline" href="https://migovt.org/courts/case-search/">Search cases</a></div></section>`; return; }
+  if (!x) { setHead('', '<a class="btn outline" href="#">All my cases</a>'); root.innerHTML = `<section class="card">${empty('Case not found', 'This case is not linked to your account. You can look up public cases with case search.')}<div class="acts" style="justify-content:center;margin-top:8px"><a class="btn outline" href="https://judiciary.migovt.org/case-search/">Search cases</a></div></section>`; return; }
   const fresh = await getDoc(doc(db, colFor(x.c.court), x.c._id)).catch(() => null);   // always show the latest record
   cur = fresh?.exists() ? noStruck({ ...fresh.data(), _id: fresh.id }) : x.c; cur._lk = link(cur) || x.lk;
   tab = 'overview'; dFilter = 'all'; dQ = ''; svc = []; svcMsg = ''; window.scrollTo(0, 0); draw();

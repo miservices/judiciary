@@ -942,9 +942,44 @@ function behalfModal() {
       const documentType = val('fb-type'), filedBy = val('fb-by'); if (!documentType || !filedBy) bad('Enter a document type and who the filing is on behalf of.');
       const file = $('fb-file').files[0]; let link = val('fb-link') || null; if (file) link = await upload('case-filings', file);
       const notes = val('fb-notes') || null, at = now(), conf = await reserveFilingNumber(cur.court, cur._id, cur.caseId);
-      const pf = { confirmationNumber: conf, filingType: 'existing', court: cur.court, caseType: cur.caseType || '', caseFirestoreId: cur._id, caseId: cur.caseId, documentType, filedBy, filerRole: 'Court Staff (Filed on Behalf)', notesToClerk: notes, dateFiled: at,
-        documents: [{ name: file ? file.name : documentType, type: link ? (file ? 'pdf' : 'link') : 'pdf', documentType, link, fee: 0 }], totalFee: 0, status: 'Accepted', accepted: true, autoFiled: true,
-        reviewedBy: account.name, reviewedByUid: account.uid, reviewedByRole: role, reviewedAt: at, linkedCaseId: cur.caseId, linkedCaseFirestoreId: cur._id, activityLog: [{ text: `Filed on behalf of ${filedBy} by ${account.name}`, by: account.name, at }] };
+      
+const pf = {
+  confirmationNumber: conf,
+  filingType: 'existing',
+  filedByUid: account.uid,
+  court: cur.court,
+  caseType: cur.caseType || '',
+  caseFirestoreId: cur._id,
+  caseId: cur.caseId,
+  documentType,
+  filedBy,
+  filerRole: 'Court Staff (Filed on Behalf)',
+  notesToClerk: notes,
+  dateFiled: at,
+  documents: [{
+    name: file ? file.name : documentType,
+    type: link ? (file ? 'pdf' : 'link') : 'pdf',
+    documentType,
+    link,
+    fee: 0
+  }],
+  totalFee: 0,
+  status: 'Accepted',
+  accepted: true,
+  autoFiled: true,
+  reviewedBy: account.name,
+  reviewedByUid: account.uid,
+  reviewedByRole: role,
+  reviewedAt: at,
+  linkedCaseId: cur.caseId,
+  linkedCaseFirestoreId: cur._id,
+  activityLog: [{
+    text: `Filed on behalf of ${filedBy} by ${account.name}`,
+    by: account.name,
+    at
+  }]
+};
+
       const ref = doc(collection(db, 'pendingFilings')); await setDoc(ref, pf); filings.push({ ...pf, _id: ref.id });
       await change(d => ({ events: withEvent(d, { type: 'filing', date: at, description: documentType, documentLink: link, comment: notes, filedBy, role: 'Court Staff (Filed on Behalf)', confirmationNumber: conf, docName: file ? file.name : documentType }) }), `Filed on behalf of ${filedBy}: ${documentType} (${conf})`);
       if (['motion', 'petition', 'application', 'objection'].some(k => documentType.toLowerCase().includes(k)))
